@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LingoSync Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="showTab('reader', this)">Lecture</button>
+        <button class="tab-btn" onclick="showTab('lexicon', this)">Mon Lexique</button>
+    </nav>
+
+    <main id="reader-tab" class="tab-content active">
+        <div class="toolbar">
+            <div class="import-zone">
+                <button onclick="document.getElementById('import-en').click()">Import EN</button>
+                <input type="file" id="import-en" accept=".pdf" hidden>
+                
+                <button id="sync-toggle" onclick="toggleSync()">Sync: ON</button>
+                
+                <button onclick="document.getElementById('import-fr').click()">Import FR</button>
+                <input type="file" id="import-fr" accept=".pdf" hidden>
+                
+                <button onclick="clearAllTexts()" class="btn-danger-outline">Vider</button>
+            </div>
+            
+            <div class="export-zone">
+                <input type="number" id="page-start" placeholder="Début" min="1">
+                <input type="number" id="page-end" placeholder="Fin" min="1">
+                <button onclick="exportPages()" class="btn-primary">Exporter Pages</button>
+            </div>
+        </div>
+
+        <div class="split-container">
+            <div id="pane-en" class="text-pane">
+                <div class="content" id="content-en"><p class="placeholder">Chargez un PDF anglais...</p></div>
+            </div>
+            <div id="pane-fr" class="text-pane">
+                <div class="content" id="content-fr"><p class="placeholder">Chargez un PDF français...</p></div>
+            </div>
+        </div>
+    </main>
+
+    <section id="lexicon-tab" class="tab-content">
+    <div class="lexicon-container">
+        <h2>Mon Lexique Anglais (A-Z)</h2>
+        
+        <div class="lexicon-actions">
+            <button onclick="exportLexiconJSON()" class="btn-action">💾 Sauvegarder (JSON)</button>
+            <button onclick="document.getElementById('import-lexicon').click()" class="btn-action">📂 Charger (JSON)</button>
+            <input type="file" id="import-lexicon" accept=".json" hidden onchange="importLexiconJSON(event)">
+            <button onclick="printLexicon()" class="btn-action">🖨️ Imprimer Lexique</button>
+        </div>
+
+        <div class="table-scroll-area">
+            <table class="lexicon-table multi-col">
+                <thead>
+                    <tr>
+                        <th>Mot</th><th style="width: 40px;"></th>
+                        <th class="sep">Mot</th><th style="width: 40px;"></th>
+                    </tr>
+                </thead>
+                <tbody id="lexicon-list">
+                    </tbody>
+            </table>
+        </div>
+
+        <button onclick="clearLexicon()" class="btn-danger-text">Tout effacer définitivement</button>
+    </div>
+</section>
+
+    <section id="lexicon-tab" class="tab-content">
+    <div class="lexicon-container">
+        <h2>Lexique Anglais (A-Z)</h2>
+        <div class="lexicon-actions" style="margin-bottom: 15px; display: flex; gap: 10px;">
+            <button onclick="exportLexiconJSON()" class="btn-small">💾 Sauvegarder Lexique</button>
+            <button onclick="document.getElementById('import-lexicon').click()" class="btn-small">📂 Charger Lexique</button>
+            <input type="file" id="import-lexicon" accept=".json" hidden onchange="importLexiconJSON(event)">
+        </div>
+        
+        <table class="lexicon-table">
+            <thead>
+                <tr><th>Mot</th><th style="text-align:right">Action</th></tr>
+            </thead>
+            <tbody id="lexicon-list"></tbody>
+        </table>
+        <button onclick="clearLexicon()" class="btn-danger" style="margin-top:20px">Vider le lexique</button>
+    </div>
+</section>
+
+    <script src="script.js"></script>
+</body>
+</html>

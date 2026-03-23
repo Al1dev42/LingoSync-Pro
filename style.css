@@ -1,0 +1,166 @@
+:root {
+    --primary: #6750A4;
+    --surface: #F6F2F7;
+    --white: #FFFFFF;
+    --highlight: #FFF59D;
+    --radius: 28px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--surface);
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigation - Empêcher le mélange */
+.tabs {
+    display: flex;
+    background: var(--white);
+    padding: 10px;
+    gap: 10px;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+
+.tab-btn {
+    padding: 10px 24px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    background: #E8DEF8;
+    color: var(--primary);
+    font-weight: bold;
+    border-color: var(--primary);
+}
+
+/* Gestion des Onglets */
+.tab-content {
+    display: none !important; /* Masqué par défaut */
+    flex: 1;
+    overflow: hidden;
+}
+
+.tab-content.active {
+    display: flex !important; /* Visible uniquement si actif */
+    flex-direction: column;
+}
+
+/* Barre d'outils */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: white;
+    border-bottom: 1px solid #eee;
+    gap: 10px;
+}
+
+/* Conteneurs de texte */
+.split-container {
+    display: flex;
+    flex: 1;
+    gap: 15px;
+    padding: 15px;
+    overflow: hidden;
+}
+
+.text-pane {
+    flex: 1;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 25px;
+    overflow-y: auto;
+    border: 1px solid #E0E0E0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Badges et Mots */
+.page-title {
+    display: inline-block;
+    background: #E8DEF8;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin: 5px;
+    cursor: pointer;
+    border: 1px solid var(--primary);
+}
+
+.page-title.moving { background: #FFB4AB; border-color: red; }
+
+.word { cursor: pointer; padding: 1px; border-radius: 3px; }
+.highlight-en, .highlight-fr { background-color: var(--highlight) !important; font-weight: bold; }
+
+/* Tableau Lexique */
+.lexicon-container { padding: 30px; max-width: 600px; margin: 0 auto; width: 100%; }
+.lexicon-table { width: 100%; border-collapse: collapse; background: white; border-radius: 15px; overflow: hidden; }
+.lexicon-table th { background: var(--primary); color: white; padding: 15px; text-align: left; }
+.lexicon-table td { padding: 12px 15px; border-bottom: 1px solid #eee; }
+@media print {
+    .word { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .highlight-en, .highlight-fr { 
+        background-color: #FFF59D !important; 
+        border: 1px solid #FBC02D;
+    }
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    border-radius: 8px;
+    background: #f0ebf1;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.lexicon-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: white;
+    padding: 10px;
+    border-radius: 15px;
+    position: sticky; /* Reste visible même si on défile */
+    top: 0;
+}
+
+.btn-action {
+    background: #f0ebf1;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.table-scroll-area {
+    max-height: 65vh; /* Limite la hauteur pour garder les boutons visibles */
+    overflow-y: auto;
+    background: white;
+    border-radius: 15px;
+}
+
+.lexicon-table.multi-col .sep {
+    border-left: 2px solid #E8DEF8;
+}
+
+.btn-danger-text {
+    background: none;
+    border: none;
+    color: #ba1a1a;
+    margin-top: 20px;
+    cursor: pointer;
+    text-decoration: underline;
+    width: 100%;
+}

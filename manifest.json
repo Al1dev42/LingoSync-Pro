@@ -1,0 +1,16 @@
+{
+  "name": "LingoSync Pro",
+  "short_name": "LingoSync",
+  "description": "Apprentissage linguistique par lecture bilingue synchronisée",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#F6F2F7",
+  "theme_color": "#6750A4",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/5806/5806362.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
